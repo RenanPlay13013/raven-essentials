@@ -49,6 +49,10 @@ public class PlayerRepository extends HibernateRepository<PlayerEntity, String> 
                 .uniqueResultOptional());
     }
 
+    public CompletableFuture<List<PlayerEntity>> all() {
+        return read(session -> session.createSelectionQuery("from PlayerEntity order by name", PlayerEntity.class).list());
+    }
+
     /** Todos os jogadores que já entraram com {@code ip} (para achar contas alternativas). */
     public CompletableFuture<List<PlayerEntity>> findAllByIp(String ip) {
         return read(session -> session

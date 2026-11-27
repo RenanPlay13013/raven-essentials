@@ -33,10 +33,10 @@ Feitos no mod (o cartão ainda pode estar desmarcado): o básico por comando, o 
 - [x] `/publica` — Define uma home como pública. (`/homes` → botão direito → Pública)
 
 ### Warps
-- [ ] `/setwarp` — Define uma warp.
-- [ ] `/warp` — Teleporta até uma warp.
-- [ ] `/warps` — Lista todas as warps disponíveis.
-- [ ] `/delwarp` — Deleta uma warp.
+- [x] `/setwarp` — Define uma warp.
+- [x] `/warp` — Teleporta até uma warp.
+- [x] `/warps` — Lista todas as warps disponíveis.
+- [x] `/delwarp` — Deleta uma warp.
 
 ### Kits
 Feitos no mod por menu (o cartão ainda pode estar desmarcado): `/kit view` (ou `/kit`, `/kits`) lista os kits e
@@ -75,16 +75,26 @@ e `.tptoggle` para todos, e `/tphere`/`/tpall` para a staff (operadores por padr
 - [x] `/tphere` — Teleporta um player até você.
 - [x] `/tpall` — Teleporta todos os players.
 
+### PvP
+- [x] `/pvp` — Ativa ou desativa o PvP individual do jogador. O estado é persistido entre relogs e mortes;
+  o dano entre jogadores é bloqueado quando o atacante ou a vítima está com o PvP desativado.
+
 ### Administração
-- [ ] `/setspawn` — Define o spawn do servidor.
-- [ ] `/invsee` — Abre o inventário de um player.
-- [ ] `/sudo` — Executa um comando para um player.
-- [ ] `/editaritem` — Edita o item que está na mão.
-- [ ] `/executarsom` — Executa um som para um player ou para todo o servidor.
+- [x] `/setspawn` — Define o spawn do servidor.
+- [x] `/invsee` — Abre o inventário de um player.
+- [x] `/sudo` — Executa um comando para um player.
+- [x] `/editaritem` — Edita o nome do item que está na mão.
+- [x] `/executarsom` — Executa um som para um player ou para todo o servidor.
+- [x] `/money give <jogador|*|**> <moeda> <quantia>` — Adiciona saldo.
+- [x] `/money take <jogador|*|**> <moeda> <quantia>` — Retira saldo.
+- [x] `/money set <jogador|*|**> <moeda> <quantia>` — Define saldo.
+
+Nos comandos de economia, `*` executa para todos os jogadores online e `**` executa para todos os
+jogadores registrados no banco, inclusive offline.
 
 ### Informação
-- [ ] `/seen` — Visualiza as informações de um player.
-- [ ] `/estatisticas` — Mostra as estatísticas de um player.
+- [x] `/seen` — Visualiza as informações persistidas de um player.
+- [x] `/estatisticas` — Mostra sessões e tempo jogado de um player.
 
 ### Já feitos no mod (conferir no cartão)
 Estes já existem no mod, mas não estavam na lista. O nome do mod vai entre parênteses.
@@ -105,74 +115,89 @@ Estes já existem no mod, mas não estavam na lista. O nome do mod vai entre par
 ## Funções que faltam
 
 ### Bloqueios
-- [ ] Bloquear os players de abrirem certos tipos de contêineres.
-- [ ] Bloquear os players de caírem no void.
-- [ ] Bloquear a cama.
-- [ ] Bloquear comandos específicos.
-- [ ] Bloquear a água de congelar.
+- [x] Bloquear os players de abrirem certos tipos de contêineres.
+- [x] Bloquear os players de caírem no void.
+- [x] Bloquear a cama.
+- [x] Bloquear comandos específicos. Configure `blockedCommands` em `raven/essentials/world.yml`.
+- [x] Bloquear a água de congelar. Configure `disableWaterFreeze` em `world.yml`.
 - [ ] Bloquear o craft de certos itens.
-- [ ] Bloquear a criação de portais.
-- [ ] Bloquear o gelo e a neve de derreterem.
-- [ ] Bloquear os zumbis e esqueletos de pegarem fogo com o sol.
-- [ ] Bloquear o uso da NameTag nos mobs.
-- [ ] Bloquear o uso de nicks impróprios (bloquear certas palavras no nick).
-- [ ] Bloquear o player de passar para o outro lado da borda com ender pearl.
-- [ ] Bloquear palavras de serem usadas em placas.
-- [ ] Bloquear o SHIFT em certos contêineres.
-- [ ] Bloquear a utilização de veículos.
-- [ ] Bloquear subir em cima do teto do Nether.
-- [ ] Bloquear o teleporte por portais.
-- [ ] Bloquear o bug do duplo login.
-- [ ] Bloquear as explosões de destruírem itens dropados no chão.
-- [ ] Bloquear o dup do money (NaN e null).
+- [x] Bloquear a criação de portais.
+- [x] Bloquear o gelo e a neve de derreterem. Configure `disableIceSnowMelt` em `world.yml`.
+- [x] Bloquear os zumbis e esqueletos de pegarem fogo com o sol. Configure `disableSunFire` em `world.yml`.
+- [x] Bloquear o uso da NameTag nos mobs.
+- [x] Bloquear o uso de nicks impróprios (bloquear certas palavras no nick).
+- [x] Bloquear o player de passar para o outro lado da borda com ender pearl.
+- [x] Bloquear palavras de serem usadas em placas. Configure `blockedSignWords` em `world.yml`.
+- [x] Bloquear o SHIFT em certos contêineres. Configure `blockedShiftContainers` em `world.yml`.
+- [x] Bloquear a utilização de veículos.
+- [x] Bloquear subir em cima do teto do Nether.
+- [x] Bloquear o teleporte por portais.
+- [x] Bloquear o bug do duplo login; a sessão anterior do mesmo UUID é desconectada antes da entrada.
+- [x] Bloquear as explosões de destruírem itens dropados no chão.
+- [x] Bloquear o dup do money (NaN e null); valores inválidos são rejeitados pelo provider e pelos comandos.
 
 ### Desativar comportamentos do mundo
-- [ ] Desativar a chuva.
-- [ ] Desativar o ciclo do dia.
-- [ ] Desativar o dano do Ender Dragon.
-- [ ] Desativar o dano do Wither (completamente).
-- [ ] Desativar o flow Y da água (impede a água de escorrer para baixo).
-- [ ] Desativar a fome.
-- [ ] Desativar a mensagem de entrada, saída e de morte.
-- [ ] Desativar o spawn de mobs naturais (só nasce com ovo, spawner ou comando).
-- [ ] Desativar a propagação do fogo.
-- [ ] Desativar a queda da areia e do cascalho.
-- [ ] Desativar a queda da bigorna.
-- [ ] Desativar a queda das folhas das árvores quebradas.
-- [ ] Desativar as plantações de serem quebradas quando pisoteadas.
-- [ ] Desativar o dano dos cactos.
-- [ ] Desativar as bolas de fogo do Blaze e do Ghast.
+- [x] Desativar a chuva.
+- [x] Desativar o ciclo do dia.
+- [x] Desativar o dano do Ender Dragon.
+- [x] Desativar o dano do Wither (completamente).
+- [x] Desativar o flow Y da água (impede a água de escorrer para baixo).
+- [x] Desativar a fome.
+- [x] Desativar a mensagem de morte (entrada e saída continuam pendentes).
+- [x] Desativar o spawn de mobs naturais (só nasce com ovo, spawner ou comando).
+- [x] Desativar a propagação do fogo.
+- [x] Desativar a queda da areia e do cascalho.
+- [x] Desativar a queda da bigorna.
+- [x] Desativar a queda das folhas das árvores quebradas. Configure `disableLeafDecay` em `world.yml`.
+- [x] Desativar as plantações de serem quebradas quando pisoteadas.
+- [x] Desativar o dano dos cactos.
+- [x] Desativar as bolas de fogo do Blaze e do Ghast.
 
 ### Sistemas
-- [ ] Executar comandos quando o player entrar no servidor pela primeira vez.
-- [ ] Deletar comandos do servidor.
+- [x] Deletar comandos do servidor. Configure `deletedCommands` em `world.yml`; os nós são removidos após o registro completo.
 - [ ] Administrar os plugins do servidor (Plugman).
-- [ ] Bigornas infinitas (você repara na bigorna e ela não quebra).
-- [ ] Cores nas placas.
-- [ ] Cores nas bigornas.
-- [ ] Cooldown para o uso da ender pearl.
-- [ ] Não tomar dano por alguns segundos ao se teleportar.
-- [ ] Limitar o número de players do servidor.
-- [ ] Slots para VIPs (os sem VIP são kickados, igual ao Sky Survival).
-- [ ] Não perder o XP ao morrer.
-- [ ] MOTD de boas-vindas ao entrar no servidor.
-- [ ] Title de boas-vindas ao entrar no servidor.
-- [ ] Sistema de morte completo, com mensagem para quem matou, para quem morreu e broadcast.
-- [ ] Dropar a cabeça do player ao morrer.
-- [ ] Auto-anúncio que envia mensagens automaticamente no chat.
-- [ ] Scoreboard (simples).
-- [ ] Tablist.
+- [x] Bigornas infinitas (você repara na bigorna e ela não quebra). Configure `infiniteAnvils` em `world.yml`.
+- [x] Cores nas placas. Configure `coloredSigns: true` e use códigos `&` no texto.
+- [x] Cores nas bigornas. Configure `coloredAnvils: true` e use códigos `&` no nome.
+- [x] Cooldown para o uso da ender pearl.
+- [x] Não tomar dano por alguns segundos ao se teleportar.
+- [x] Limitar o número de players do servidor.
+- [x] Slots para VIPs. O limite base vem de `server.properties` (`max-players`); configure `vipSlots`, `vipSlotPermission` e `enforceMaxPlayers` em `world.yml`.
+- [x] Não perder o XP ao morrer.
+- [x] Mensagem de boas-vindas ao entrar no servidor.
+- [x] Title de boas-vindas ao entrar no servidor.
+- [x] Sistema de morte completo, com mensagem para quem matou, para quem morreu e broadcast.
+- [x] Dropar a cabeça do player ao morrer.
+- [x] Auto-anúncio que envia mensagens automaticamente no chat.
+
+As mensagens de morte aceitam `{player}`, `{killer}`, `{weapon}`, `{weapon_name}`, `{cause}` e `{world}`.
+As listas `deathRewardCommands`, `deathPenaltyCommands`, `killRewardCommands` e `killPenaltyCommands`
+em `world.yml` executam comandos do servidor após uma morte, usando os mesmos placeholders.
+
+O Essentials também registra um provider multi-moeda na CoffeeLib. As moedas são criadas pela lista
+`currencies` de `raven/essentials/economy.yml`, e cada uma tem `id`, `displayName`,
+`fractionalDigits` e `initialBalance`. Os saldos ficam persistidos no Hibernate. Os mapas
+`deathRewards`, `deathPenalties`, `killRewards` e `killPenalties` desse arquivo aplicam valores
+diretamente nas moedas configuradas. Em textos processados pela CoffeeLib, os placeholders de morte
+podem ser usados como `%ravenessentials_player%`, `%ravenessentials_killer%`,
+`%ravenessentials_weapon%`, `%ravenessentials_weapon_name%`, `%ravenessentials_cause%` e
+`%ravenessentials_world%` durante o contexto de uma morte; também existem as versões com prefixo
+`death_`.
 
 ---
 
 ## Future Ideas
+- [ ] Executar comandos quando o player entrar no servidor pela primeira vez.
+- [ ] Scoreboard (simples).
+- [ ] Tablist.
 - [ ] `/particular` — Define uma home como particular. (As homes já são particulares.)
 - [ ] `/setmundovip` — Define o mundo VIP e o não VIP do servidor.
 - [ ] `/mundovip` — Teleporta até o mundo VIP.
 - [ ] `/system` — Comando geral do plugin, com diversas funções.
-- [ ] `/alerta` — Envia um alerta para todos do servidor.
+- [x] `/broadcast` — Envia uma mensagem global com formatação padrão, personalizada ou neutra.
 - [ ] `/sgive` — Envia geradores para um player.
-- [ ] `/divulgar` — Divulga um link no chat.
+- [x] `/divulgar` — Divulga uma mensagem configurada no chat, com permissão por divulgação e som opcional.
+- [x] `/announcement <nome>` — Envia um anúncio configurado, escolhido pelo jogador ou console, com som opcional.
 
 ---
 

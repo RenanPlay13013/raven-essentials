@@ -4,6 +4,7 @@ import net.loyalnetwork.coffeelib.database.location.CoffeeLocation;
 import net.loyalnetwork.coffeelib.neoforge.location.Locations;
 import net.loyalnetwork.ravenessentials.database.PlayerTracker;
 import net.loyalnetwork.ravenessentials.home.application.Positions;
+import net.loyalnetwork.ravenessentials.world.TeleportProtection;
 import net.minecraft.server.level.ServerPlayer;
 
 /** {@link Positions} com o {@code Locations} da CoffeeLib, guardando a volta para o {@code /back}. */
@@ -21,6 +22,8 @@ public final class LocationPositions implements Positions {
             return false;
         }
         PlayerTracker.rememberLocation(player);
-        return Locations.teleport(player, destination);
+        boolean moved = Locations.teleport(player, destination);
+        if (moved) TeleportProtection.protect(player);
+        return moved;
     }
 }

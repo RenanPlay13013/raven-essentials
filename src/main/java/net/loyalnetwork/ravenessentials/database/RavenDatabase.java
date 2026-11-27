@@ -5,8 +5,10 @@ import net.loyalnetwork.coffeelib.database.hibernate.CoffeeHibernate;
 import net.loyalnetwork.coffeelib.neoforge.CoffeeLib;
 import net.loyalnetwork.ravenessentials.core.RavenPaths;
 import net.loyalnetwork.ravenessentials.home.infrastructure.HomeEntity;
+import net.loyalnetwork.ravenessentials.economy.infrastructure.EconomyAccountEntity;
 import net.loyalnetwork.ravenessentials.kit.infrastructure.KitClaimEntity;
 import net.loyalnetwork.ravenessentials.kit.infrastructure.KitEntity;
+import net.loyalnetwork.ravenessentials.warp.infrastructure.WarpEntity;
 import net.neoforged.fml.ModContainer;
 import org.hibernate.SessionFactory;
 
@@ -14,7 +16,7 @@ import org.hibernate.SessionFactory;
 public final class RavenDatabase {
 
     private static final Class<?>[] ENTITIES = {PlayerEntity.class, KitEntity.class, KitClaimEntity.class,
-            HomeEntity.class};
+            HomeEntity.class, WarpEntity.class, EconomyAccountEntity.class};
 
     private static Database database;
     private static SessionFactory sessions;

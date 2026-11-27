@@ -19,7 +19,7 @@ public class Teleport {
     // /tp <x> <y> <z> [dimensão]   ex.: /tp ~ 100 ~ nether
     // replaces: tira o /tp vanilla (o /teleport vanilla continua). As coordenadas são o argumento
     // nativo do Minecraft: o cliente valida, entende ~ e ^ e sugere a posição sozinho.
-    @Command(value = "tp", permission = RavenPermissions.TP, replaces = true)
+    @Command(value = "teleport", permission = RavenPermissions.TP, replaces = true)
     void tp(ServerPlayer player,
             @Arg("position") Vec3 position,
             @Arg("dimension") @Default(CurrentDimensionArgument.CURRENT) ServerLevel dimension) {

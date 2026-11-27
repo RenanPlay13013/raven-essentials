@@ -10,7 +10,7 @@ import net.minecraft.world.effect.MobEffects;
 public class NightVision {
 
     // Visão noturna infinita, sem partículas nem ícone. Rodar de novo desliga.
-    @Command(value = "nightvision", aliases = "nv", permission = RavenPermissions.NIGHTVISION)
+    @Command(value = "nightvision", permission = RavenPermissions.NIGHTVISION)
     void nightVision(ServerPlayer player) {
         boolean enable = !player.hasEffect(MobEffects.NIGHT_VISION);
 

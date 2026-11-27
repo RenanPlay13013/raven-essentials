@@ -2,10 +2,21 @@ package net.loyalnetwork.ravenessentials.command;
 
 import net.loyalnetwork.coffeelib.neoforge.CoffeeLib;
 import net.loyalnetwork.ravenessentials.command.chat.ClearChat;
+import net.loyalnetwork.ravenessentials.command.chat.BroadcastCommand;
+import net.loyalnetwork.ravenessentials.command.chat.AnnouncementCommand;
 import net.loyalnetwork.ravenessentials.command.chat.Colors;
 import net.loyalnetwork.ravenessentials.command.chat.Title;
+import net.loyalnetwork.ravenessentials.command.admin.EditItem;
+import net.loyalnetwork.ravenessentials.command.admin.DivulgarCommand;
+import net.loyalnetwork.ravenessentials.command.admin.InvSee;
+import net.loyalnetwork.ravenessentials.command.admin.MoneyCommand;
+import net.loyalnetwork.ravenessentials.command.admin.PlaySound;
+import net.loyalnetwork.ravenessentials.command.admin.SetSpawn;
+import net.loyalnetwork.ravenessentials.command.admin.Sudo;
 import net.loyalnetwork.ravenessentials.command.info.Online;
 import net.loyalnetwork.ravenessentials.command.info.Ping;
+import net.loyalnetwork.ravenessentials.command.info.Seen;
+import net.loyalnetwork.ravenessentials.command.info.Statistics;
 import net.loyalnetwork.ravenessentials.command.inventory.Anvil;
 import net.loyalnetwork.ravenessentials.command.inventory.Clear;
 import net.loyalnetwork.ravenessentials.command.inventory.Compact;
@@ -22,6 +33,7 @@ import net.loyalnetwork.ravenessentials.command.player.Feed;
 import net.loyalnetwork.ravenessentials.command.player.GameModeCommand;
 import net.loyalnetwork.ravenessentials.command.player.Heal;
 import net.loyalnetwork.ravenessentials.command.player.NightVision;
+import net.loyalnetwork.ravenessentials.command.player.PvpCommand;
 import net.loyalnetwork.ravenessentials.command.player.Speed;
 import net.loyalnetwork.ravenessentials.command.world.Back;
 import net.loyalnetwork.ravenessentials.command.world.Slime;
@@ -34,6 +46,7 @@ import net.loyalnetwork.ravenessentials.kit.command.KitCommand;
 import net.loyalnetwork.ravenessentials.teleport.command.TeleportDirectCommand;
 import net.loyalnetwork.ravenessentials.teleport.command.TeleportRequestCommand;
 import net.loyalnetwork.ravenessentials.vanish.VanishCommand;
+import net.loyalnetwork.ravenessentials.warp.command.WarpCommands;
 import net.loyalnetwork.ravenessentials.util.CurrentDimensionArgument;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.fml.ModContainer;
@@ -51,12 +64,25 @@ public final class Commands {
 
         // chat
         commands.register(new ClearChat());
+        commands.register(new BroadcastCommand());
+        commands.register(new AnnouncementCommand());
         commands.register(new Colors());
         commands.register(new Title());
+
+        // administração
+        commands.register(new EditItem());
+        commands.register(new DivulgarCommand());
+        commands.register(new InvSee());
+        commands.register(new MoneyCommand());
+        commands.register(new PlaySound());
+        commands.register(new SetSpawn());
+        commands.register(new Sudo());
 
         // info
         commands.register(new Online());
         commands.register(new Ping());
+        commands.register(new Seen());
+        commands.register(new Statistics());
 
         // inventory
         commands.register(new Anvil());
@@ -79,6 +105,7 @@ public final class Commands {
         commands.register(new GameModeCommand());
         commands.register(new Heal());
         commands.register(new NightVision());
+        commands.register(new PvpCommand());
         commands.register(new Speed());
 
         // world
@@ -95,5 +122,6 @@ public final class Commands {
         commands.register(new TeleportRequestCommand());
         commands.register(new TeleportDirectCommand());
         commands.register(new VanishCommand());
+        commands.register(new WarpCommands());
     }
 }

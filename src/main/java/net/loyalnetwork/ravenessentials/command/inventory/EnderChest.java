@@ -9,7 +9,7 @@ import net.minecraft.world.inventory.ChestMenu;
 
 public class EnderChest {
 
-    @Command(value = "ec", permission = RavenPermissions.ENDERCHEST)
+    @Command(value = "enderchest", permission = RavenPermissions.ENDERCHEST)
     void enderChest(ServerPlayer player) {
         Menus.open(player, Component.translatable("container.enderchest"),
                 (containerId, inventory, menuPlayer) ->

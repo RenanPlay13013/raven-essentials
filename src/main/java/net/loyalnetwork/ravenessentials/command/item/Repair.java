@@ -15,7 +15,7 @@ public class Repair {
     public enum Scope { HAND, ALL }
 
     // /repair [hand|all]   all = inventário inteiro, armadura e mão secundária inclusas.
-    @Command(value = "repair", aliases = "fix", permission = RavenPermissions.REPAIR)
+    @Command(value = "repair", permission = RavenPermissions.REPAIR)
     void repair(ServerPlayer player, @Arg("scope") @Default("hand") Scope scope) {
         if (scope == Scope.HAND) {
             ItemStack stack = Players.requireHeldItem(player);

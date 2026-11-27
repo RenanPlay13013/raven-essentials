@@ -7,6 +7,7 @@ import net.loyalnetwork.ravenessentials.teleport.TeleportToggle;
 import net.loyalnetwork.ravenessentials.teleport.domain.TeleportRequest;
 import net.loyalnetwork.ravenessentials.util.Players;
 import net.loyalnetwork.ravenessentials.vanish.Vanish;
+import net.loyalnetwork.ravenessentials.world.TeleportProtection;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.ArrayList;
@@ -107,6 +108,7 @@ public final class TeleportService {
             }
             PlayerTracker.rememberLocation(target);
             if (Locations.teleport(target, destination)) {
+                TeleportProtection.protect(target);
                 moved.add(target.getUUID());
             }
         }
@@ -135,7 +137,9 @@ public final class TeleportService {
 
     private static boolean move(ServerPlayer player, ServerPlayer destination) {
         PlayerTracker.rememberLocation(player);
-        return Locations.teleport(player, Locations.of(destination));
+        boolean moved = Locations.teleport(player, Locations.of(destination));
+        if (moved) TeleportProtection.protect(player);
+        return moved;
     }
 
     private static ServerPlayer online(ServerPlayer context, UUID id) {

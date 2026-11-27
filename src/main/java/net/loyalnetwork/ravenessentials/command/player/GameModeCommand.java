@@ -11,7 +11,7 @@ import net.minecraft.world.level.GameType;
 
 public class GameModeCommand {
 
-    @Command(value = "gm", permission = RavenPermissions.GAMEMODE)
+    @Command(value = "gamemode", permission = RavenPermissions.GAMEMODE)
     void gameMode(ServerPlayer player, @Arg("mode") @Suggest({"0", "1", "2", "3"}) int mode) {
         GameType gameType = switch (mode) {
             case 0 -> GameType.SURVIVAL;

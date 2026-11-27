@@ -77,7 +77,7 @@ public class KitCommand {
     @Receive
     Scheduler scheduler;
 
-    @Command(value = "kit", aliases = "kits", permission = RavenPermissions.KIT)
+    @Command(value = "kit", permission = RavenPermissions.KIT)
     @Permission(def = PermissionDefault.EVERYONE, description = "Use /kit")
     void kit(ServerPlayer player) {
         list.open(player, KitListMode.VIEW);

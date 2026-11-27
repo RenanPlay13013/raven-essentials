@@ -9,7 +9,7 @@ import net.minecraft.world.inventory.ChestMenu;
 public class Trash {
 
     // Baú temporário: o que ficar dentro some quando o menu fecha.
-    @Command(value = "trash", aliases = "disposal", permission = RavenPermissions.TRASH)
+    @Command(value = "trash", permission = RavenPermissions.TRASH)
     void trash(ServerPlayer player) {
         Menus.open(player, "Lixeira", (containerId, inventory, menuPlayer) -> ChestMenu.fourRows(containerId, inventory));
     }

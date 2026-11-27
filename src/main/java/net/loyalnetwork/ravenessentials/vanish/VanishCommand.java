@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
 public class VanishCommand {
 
     // /vanish [jogador]
-    @Command(value = "vanish", aliases = "v", permission = RavenPermissions.VANISH)
+    @Command(value = "vanish", permission = RavenPermissions.VANISH)
     void vanish(CommandSourceStack source, @OrSelf(others = RavenPermissions.VANISH_OTHERS) ServerPlayer target) {
         boolean vanished = !Vanish.isVanished(target);
         Vanish.setVanished(target, vanished);

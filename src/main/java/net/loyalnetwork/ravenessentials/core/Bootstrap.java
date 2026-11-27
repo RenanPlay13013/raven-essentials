@@ -2,7 +2,15 @@ package net.loyalnetwork.ravenessentials.core;
 
 import net.loyalnetwork.coffeelib.neoforge.CoffeeLib;
 import net.loyalnetwork.ravenessentials.command.Commands;
+import net.loyalnetwork.ravenessentials.command.config.AliasesConfig;
+import net.loyalnetwork.ravenessentials.command.admin.DivulgarCommand;
+import net.loyalnetwork.ravenessentials.command.chat.AnnouncementCommand;
+import net.loyalnetwork.ravenessentials.command.config.DivulgarConfig;
+import net.loyalnetwork.ravenessentials.command.config.AnnouncementConfig;
 import net.loyalnetwork.ravenessentials.database.RavenDatabase;
+import net.loyalnetwork.ravenessentials.economy.DeathPlaceholders;
+import net.loyalnetwork.ravenessentials.economy.EconomyService;
+import net.loyalnetwork.ravenessentials.economy.config.EconomyConfig;
 import net.loyalnetwork.ravenessentials.fly.FlightEvents;
 import net.loyalnetwork.ravenessentials.home.HomeModule;
 import net.loyalnetwork.ravenessentials.kit.KitModule;
@@ -10,6 +18,9 @@ import net.loyalnetwork.ravenessentials.menu.ChatPrompts;
 import net.loyalnetwork.ravenessentials.teleport.TeleportModule;
 import net.loyalnetwork.ravenessentials.util.Permissions;
 import net.loyalnetwork.ravenessentials.vanish.Vanish;
+import net.loyalnetwork.ravenessentials.world.WorldEvents;
+import net.loyalnetwork.ravenessentials.world.config.WorldConfig;
+import net.loyalnetwork.ravenessentials.warp.WarpModule;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.neoforge.common.NeoForge;
@@ -44,6 +55,13 @@ public final class Bootstrap {
         Vanish.install();
         var scheduler = CoffeeLib.scheduler(container);
         FlightEvents.install(permissions, scheduler);
+        var configs = CoffeeLib.forMod(container, RavenPaths.ROOT);
+        var economyConfig = configs.load(EconomyConfig.class);
+        WorldEvents.install(configs.load(WorldConfig.class), economyConfig, configs.load(AliasesConfig.class));
+        DivulgarCommand.install(configs.load(DivulgarConfig.class));
+        AnnouncementCommand.install(configs.load(AnnouncementConfig.class));
+        EconomyService.install(container, economyConfig);
+        DeathPlaceholders.install(CoffeeLib.placeholders(container));
 
         // 6. Kits, homes e pedidos de teleporte (os dois primeiros precisam do banco aberto). Os módulos
         //    também são provedores dos @Receive dos comandos.
@@ -53,6 +71,7 @@ public final class Bootstrap {
         services.register(KitModule.install(container, permissions, scheduler, prompts));
         services.register(HomeModule.install(container, permissions, scheduler, prompts));
         services.register(TeleportModule.install(container, scheduler));
+        services.register(WarpModule.install(container, scheduler));
 
         // 7. Comandos (compilados para o Brigadier no RegisterCommandsEvent).
         Commands.registerAll(container);

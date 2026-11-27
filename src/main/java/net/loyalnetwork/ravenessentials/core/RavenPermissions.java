@@ -49,6 +49,7 @@ public final class RavenPermissions {
     public static final String SMELT = "ravenessentials.smelt";
     public static final String SPAWN = "ravenessentials.spawn";
     public static final String SPEED = "ravenessentials.speed";
+    public static final String PVP = "ravenessentials.pvp";
     public static final String TITLE = "ravenessentials.title";
     public static final String TP = "ravenessentials.tp";
     public static final String TPA = "ravenessentials.tpa";
@@ -59,6 +60,22 @@ public final class RavenPermissions {
     public static final String TPHERE = "ravenessentials.tphere";
     public static final String TPTOGGLE = "ravenessentials.tptoggle";
     public static final String TRASH = "ravenessentials.trash";
+    public static final String SETSPAWN = "ravenessentials.setspawn";
+    public static final String INVSEE = "ravenessentials.invsee";
+    public static final String SUDO = "ravenessentials.sudo";
+    public static final String EDIT_ITEM = "ravenessentials.edititem";
+    public static final String PLAY_SOUND = "ravenessentials.playsound";
+    public static final String BROADCAST = "ravenessentials.broadcast";
+    public static final String ANNOUNCEMENT = "ravenessentials.announcement";
+    public static final String MONEY_GIVE = "ravenessentials.money.give";
+    public static final String MONEY_TAKE = "ravenessentials.money.take";
+    public static final String MONEY_SET = "ravenessentials.money.set";
+    public static final String SEEN = "ravenessentials.seen";
+    public static final String STATS = "ravenessentials.stats";
+    public static final String SETWARP = "ravenessentials.setwarp";
+    public static final String WARP = "ravenessentials.warp";
+    public static final String WARPS = "ravenessentials.warps";
+    public static final String DELWARP = "ravenessentials.delwarp";
 
     public static final String FLY = "ravenessentials.fly";
     public static final String FLY_OTHERS = "ravenessentials.fly.others";

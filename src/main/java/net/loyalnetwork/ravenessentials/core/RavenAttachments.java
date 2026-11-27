@@ -18,13 +18,18 @@ public final class RavenAttachments {
     public static final Supplier<AttachmentType<Boolean>> GOD = flag("god");
     public static final Supplier<AttachmentType<Boolean>> FLY = flag("fly");
     public static final Supplier<AttachmentType<Boolean>> TP_DISABLED = flag("tp_disabled");
+    public static final Supplier<AttachmentType<Boolean>> PVP_ENABLED = flag("pvp_enabled", true);
 
     private RavenAttachments() {
     }
 
     /** Liga/desliga salvo no jogador, falso por padrão e mantido na morte. */
     private static Supplier<AttachmentType<Boolean>> flag(String name) {
+        return flag(name, false);
+    }
+
+    private static Supplier<AttachmentType<Boolean>> flag(String name, boolean defaultValue) {
         return REGISTER.register(name,
-                () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL).copyOnDeath().build());
+                () -> AttachmentType.builder(() -> defaultValue).serialize(Codec.BOOL).copyOnDeath().build());
     }
 }

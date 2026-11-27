@@ -9,6 +9,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.food.FoodConstants;
 import net.minecraft.world.item.ItemStack;
+import net.loyalnetwork.ravenessentials.world.TeleportProtection;
 
 import java.util.List;
 
@@ -72,6 +73,7 @@ public final class Players {
     /** Teleporta mantendo para onde o jogador está olhando. */
     public static void teleport(ServerPlayer player, ServerLevel level, double x, double y, double z) {
         player.teleportTo(level, x, y, z, player.getYRot(), player.getXRot());
+        TeleportProtection.protect(player);
     }
 
     /** Spawn do mundo (overworld), o mesmo de /setworldspawn. */
@@ -81,6 +83,7 @@ public final class Players {
         player.fallDistance = 0;
         player.teleportTo(overworld, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5,
                 overworld.getSharedSpawnAngle(), 0F);
+        TeleportProtection.protect(player);
     }
 
     /** {@code multiplier} 1 = velocidade normal de voo. */
